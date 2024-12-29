@@ -1,0 +1,405 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cool Color Palette */
+    --bg-primary: #e0f7fa; /* Light cyan */
+    --text-primary: #00695c; /* Dark teal */
+    --accent-color: #00acc1; /* Cyan */
+    --card-bg: #ffffff; /* White */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+
+    /* Dark Mode Colors */
+    --dark-bg-primary: #004d40; /* Dark teal */
+    --dark-text-primary: #b2dfdb; /* Light teal */
+    --dark-card-bg: #00695c; /* Darker teal */
+    --dark-shadow-color: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: var(--dark-bg-primary);
+    color: var(--dark-text-primary);
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+#preloader .loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--text-primary);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Header and Navigation */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 5px var(--shadow-color);
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.dark-mode header {
+    background-color: rgba(0, 77, 64, 0.9);
+    box-shadow: 0 2px 5px var(--dark-shadow-color);
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.dark-mode header nav ul li a {
+    color: var(--dark-text-primary);
+}
+
+header nav ul li a:hover {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.dark-mode #theme-toggle {
+    color: var(--dark-text-primary);
+}
+
+/* Sections */
+section {
+    padding: 6rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Home/Greeting Section */
+#home {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#home h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+/* Projects Section */
+#projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.project-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px var(--shadow-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* For hover effects */
+    overflow: hidden; /* To clip any overflow */
+}
+
+.dark-mode .project-card {
+    background-color: var(--dark-card-bg);
+    box-shadow: 0 4px 6px var(--dark-shadow-color);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 12px var(--shadow-color);
+}
+
+/* Adding a graphic overlay effect on hover */
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 172, 193, 0.3); /* Semi-transparent overlay */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    z-index: 2; /* Ensure text is above the overlay */
+    position: relative; /* For z-index to work */
+}
+
+/* Contact Form */
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#contact-form input,
+#contact-form textarea {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--text-primary);
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+#contact-form button {
+    background-color: var(--accent-color);
+    color: var(--text-primary);
+    border: none;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#contact-form button:hover {
+    background-color: #0097a7; /* Darker cyan */
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    header nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    #home h1 {
+        font-size: 2.5rem; /* Smaller font size for mobile */
+    }
+}
+
+/* Example of a gradient background */
+/* Dynamic Background Pattern */
+body {
+    background: 
+    linear-gradient(45deg, rgba(0,172,193,0.1), rgba(0,151,167,0.05)),
+    url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpattern id='gridPattern' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 20 L20 0 M-5 5 L25 -5 M15 25 L25 15' stroke='%2300ACC1' stroke-width='2' fill='none' opacity='0.3'/%3E%3C/pattern%3E%3Crect width='100%25' height='100%25' fill='url(%23gridPattern)'/%3E%3C/svg%3E");
+}
+
+/* Image hover effect */
+.project-card img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Card flip effect */
+.project-card {
+    perspective: 1000px;
+}
+
+.project-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.project-card:hover .project-card-inner {
+    transform: rotateY(180deg);
+}
+
+.project-card-front, .project-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.project-card-back {
+    transform: rotateY(180deg);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slide-in Animation */
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Applying animations to sections */
+section {
+    animation: fadeIn 1s ease-in-out;
+}
+
+.project-card {
+    animation: slideIn 0.5s ease-in-out forwards;
+}
+
+/* Delay for each project card */
+.project-card:nth-child(1) { animation-delay: 0.1s; }
+.project-card:nth-child(2) { animation-delay: 0.2s; }
+.project-card:nth-child(3) { animation-delay: 0.3s; }
+/* Continue for additional cards */
+
+@keyframes skillPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.skill-icon {
+    animation: skillPulse 2s infinite;
+    transition: all 0.3s ease;
+}
+
+.skill-icon:hover {
+    transform: rotate(360deg);
+}
+
+@keyframes loading {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+}
+
+.loading-circle {
+    animation: loading 2s linear infinite;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background-color: rgba(0,172,193,0.5);
+    border-radius: 50%;
+    animation: particleMove linear infinite;
+}
+
+@keyframes particleMove {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { 
+        transform: 
+            translateY(100vh) 
+            rotate(360deg); 
+    }
+}
